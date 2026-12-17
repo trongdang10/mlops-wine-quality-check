@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+          cache: pip
+
+      - name: Install the project
+        run: pip install -r requirements.txt
+
+      - name: Check that the pipeline can be imported
+        run: python -c "import mlProject.pipeline.stage_05_model_evaluation"
